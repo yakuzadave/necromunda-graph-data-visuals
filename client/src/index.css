@@ -43,8 +43,27 @@
 }
 
 .neon-border {
-  border: 1px solid #8a4baf;
+  border: 1px solid #8a4baf !important;
   box-shadow: 0 0 5px #8a4baf, inset 0 0 5px rgba(138, 75, 175, 0.5);
+}
+
+.neon-button {
+  background: linear-gradient(45deg, #2f2057, #3a286b);
+  border: 1px solid #8a4baf;
+  box-shadow: 0 0 5px rgba(138, 75, 175, 0.7);
+  color: #e4d7ff;
+  text-shadow: 0 0 3px rgba(228, 215, 255, 0.5);
+  transition: all 0.2s ease;
+}
+
+.neon-button:hover {
+  background: linear-gradient(45deg, #3a286b, #452a7d);
+  box-shadow: 0 0 8px rgba(138, 75, 175, 0.9);
+}
+
+.neon-accent {
+  color: #a15fcc;
+  font-weight: 500;
 }
 
 /* Font styling */
@@ -53,16 +72,96 @@
 }
 
 /* Graph node styles */
-.node-gang {
+.node-Gang {
   fill: #8a4baf;
+  stroke: #c590e9;
+  stroke-width: 1.5px;
 }
 
-.node-territory {
-  fill: #49c1bf;
-}
-
-.node-resource {
+.node-Ganger {
   fill: #e45649;
+  stroke: #ff887a;
+  stroke-width: 1.5px;
+}
+
+.node-Weapon {
+  fill: #49c1bf;
+  stroke: #7deae8;
+  stroke-width: 1.5px;
+}
+
+.node-Scenario {
+  fill: #e9a149;
+  stroke: #ffcc82;
+  stroke-width: 1.5px;
+}
+
+.node-Territory {
+  fill: #5d7de6;
+  stroke: #91acff;
+  stroke-width: 1.5px;
+}
+
+/* Faction styles */
+.faction-Escher {
+  fill: #ff4d91;
+  stroke: #ff9dc3;
+}
+
+.faction-Goliath {
+  fill: #e63e00;
+  stroke: #ff8c61;
+}
+
+.faction-Orlock {
+  fill: #b36b00;
+  stroke: #ffae5c;
+}
+
+.faction-Delaque {
+  fill: #3d3d5c;
+  stroke: #7575a3;
+}
+
+.faction-Cawdor {
+  fill: #829c24;
+  stroke: #b3d44d;
+}
+
+.faction-VanSaar {
+  fill: #00a3cc;
+  stroke: #5cd6f7;
+}
+
+/* Relationship styles */
+.edge-BELONGS_TO {
+  stroke: #a15fcc;
+  stroke-width: 2px;
+}
+
+.edge-EQUIPPED_WITH {
+  stroke: #49c1bf;
+  stroke-width: 2px;
+}
+
+.edge-FOUGHT_IN {
+  stroke: #e45649;
+  stroke-width: 2px;
+}
+
+.edge-CONTROLS {
+  stroke: #5d7de6;
+  stroke-width: 2px;
+}
+
+.edge-ALLIED_WITH {
+  stroke: #829c24;
+  stroke-width: 2px;
+}
+
+.edge-RIVAL_OF {
+  stroke: #e63e00;
+  stroke-width: 2px;
 }
 
 /* Loading animation */

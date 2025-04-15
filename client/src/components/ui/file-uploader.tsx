@@ -10,7 +10,7 @@ interface FileUploaderProps {
 
 export function FileUploader({ 
   onFileUpload, 
-  acceptedTypes = [".json", ".csv"] 
+  acceptedTypes = [".json", ".csv", ".cypherl", ".cyp"] 
 }: FileUploaderProps) {
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -73,7 +73,7 @@ export function FileUploader({
 
   return (
     <div 
-      className={`drop-zone rounded-lg text-center cursor-pointer p-6 ${isDragging ? 'active' : ''}`}
+      className={`drop-zone bg-dark border border-dark-border rounded-lg text-center cursor-pointer p-6 hover:bg-dark-surface transition-colors ${isDragging ? 'neon-border bg-dark-surface' : ''}`}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
@@ -86,10 +86,12 @@ export function FileUploader({
         accept={acceptedTypes.join(',')}
         className="hidden"
       />
-      <i className="ri-upload-cloud-2-line text-3xl text-slate-400 mb-2"></i>
-      <p className="text-slate-300 mb-1">Drag & Drop Files</p>
-      <p className="text-xs text-slate-400">or click to upload</p>
-      <p className="text-xs text-slate-500 mt-2">Supports JSON and CSV</p>
+      <i className="ri-upload-cloud-2-line text-3xl text-slate-400 mb-3"></i>
+      <p className="text-slate-200 mb-1 font-orbitron neon-text">UPLOAD NECROMUNDA DATA</p>
+      <p className="text-xs text-slate-400 mb-3">Drag and drop files or click to upload</p>
+      <div className="inline-block px-4 py-2 bg-dark-surface rounded border border-dark-border text-xs">
+        <p className="text-slate-300">Supports <span className="text-purple-400">JSON</span>, <span className="text-purple-400">Cypher (.cypherl)</span>, and <span className="text-purple-400">CSV</span></p>
+      </div>
     </div>
   );
 }

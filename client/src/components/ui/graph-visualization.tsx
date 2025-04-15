@@ -83,14 +83,28 @@ export function GraphVisualization({
       // Add nodes
       graphData.nodes.forEach(node => {
         try {
-          orbView.addNode({
+          // Create a node
+          const orbNode = orbView.addNode({
             id: node.id,
             label: node.name,
             data: {
               ...node.properties,
-              type: node.type
+              type: node.type,
+              faction: node.faction
             }
           });
+          
+          // Apply CSS styling based on node type and faction
+          let cssClass = `node-${node.type}`;
+          if (node.faction) {
+            cssClass += ` faction-${node.faction.replace(/\s+/g, '')}`;
+          }
+          
+          try {
+            orbNode.classList.add(...cssClass.split(' '));
+          } catch (e) {
+            console.error("Error adding CSS class to node:", e);
+          }
         } catch (e) {
           console.error("Error adding node:", e);
         }
@@ -99,13 +113,21 @@ export function GraphVisualization({
       // Add edges
       graphData.edges.forEach(edge => {
         try {
-          orbView.addEdge({
+          // Create an edge
+          const orbEdge = orbView.addEdge({
             id: edge.id,
             source: edge.source,
             target: edge.target,
             label: edge.type,
             data: edge.properties
           });
+          
+          // Apply CSS styling based on edge type
+          try {
+            orbEdge.classList.add(`edge-${edge.type}`);
+          } catch (e) {
+            console.error("Error adding CSS class to edge:", e);
+          }
         } catch (e) {
           console.error("Error adding edge:", e);
         }
