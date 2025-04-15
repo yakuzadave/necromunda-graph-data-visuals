@@ -54,6 +54,11 @@ export function Sidebar({
       
       const data = await response.json();
       
+      // Debug log the parsed data
+      console.log("Received data from server:", data);
+      console.log("Parsed data nodes count:", data.parsedData?.nodes?.length || 0);
+      console.log("Parsed data edges count:", data.parsedData?.edges?.length || 0);
+      
       // Call the parent component's handler
       onFileUpload({
         id: data.id || crypto.randomUUID(),

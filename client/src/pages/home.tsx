@@ -93,18 +93,34 @@ export default function Home() {
     
     // Try to parse the file data as a graph
     try {
+      // Get the data object, ensuring it's not a string
       const parsedData = typeof file.data === 'string' 
         ? JSON.parse(file.data) 
         : file.data;
       
+      console.log("Processing uploaded file data:", parsedData);
+      
       // Very basic validation of the data format
       if (parsedData && parsedData.nodes && Array.isArray(parsedData.nodes) && 
           parsedData.edges && Array.isArray(parsedData.edges)) {
+        
+        console.log(`Setting graph data with ${parsedData.nodes.length} nodes and ${parsedData.edges.length} edges`);
         setGraphData(parsedData);
         
-        // Generate sample statistics from the data
+        // Generate statistics from the data
         generateStatistics(parsedData);
+        
+        // Create default entity selections based on the first node
+        if (parsedData.nodes.length > 0) {
+          handleNodeSelect(parsedData.nodes[0]);
+        }
+        
+        toast({
+          title: "Data loaded successfully",
+          description: `Loaded ${parsedData.nodes.length} nodes and ${parsedData.edges.length} edges`,
+        });
       } else {
+        console.error("Invalid graph data format:", parsedData);
         toast({
           title: "Invalid data format",
           description: "The file does not contain valid graph data with nodes and edges.",
