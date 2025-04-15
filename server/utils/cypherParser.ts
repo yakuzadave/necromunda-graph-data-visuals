@@ -90,23 +90,44 @@ export function parseCypherFile(content: string): NecromundaGraph {
         const propsMatch = line.match(/\{([^}]+)}/);
         
         if (propsMatch) {
-          // Convert property string to valid JSON
-          let propsStr = propsMatch[1].replace(/`([^`]+)`:/g, '"$1":');
-          propsStr = propsStr.replace(/: ([^,}]+)([,}])/g, (match, value, end) => {
-            if (!value.startsWith('"') && 
-                !value.startsWith('[') && 
-                !value.startsWith('{') && 
-                !['true', 'false', 'null'].includes(value) && 
-                isNaN(Number(value))) {
-              return ': "' + value + '"' + end;
-            }
-            return ': ' + value + end;
-          });
-          
           try {
-            properties = JSON.parse(`{${propsStr}}`);
+            // Handle complex property strings more robustly
+            let propsStr = propsMatch[1];
+            
+            // Replace backticked property names with quoted property names
+            propsStr = propsStr.replace(/`([^`]+)`:/g, '"$1":');
+            
+            // Handle string values that aren't properly quoted
+            propsStr = propsStr.replace(/: ([^,}"\[\]{}\d][^,}]*?)([,}])/g, ': "$1"$2');
+            
+            // Handle true/false/null values correctly
+            propsStr = propsStr.replace(/: (true|false|null)([,}])/g, ': $1$2');
+            
+            // Fix for incorrectly parsed boolean values
+            propsStr = propsStr.replace(/: "true"([,}])/g, ': true$1');
+            propsStr = propsStr.replace(/: "false"([,}])/g, ': false$1');
+            propsStr = propsStr.replace(/: "null"([,}])/g, ': null$1');
+            
+            // Handle numeric values
+            propsStr = propsStr.replace(/: "(\d+)"([,}])/g, ': $1$2');
+            
+            // Handle escaped quotes in the string
+            propsStr = propsStr.replace(/\\"/g, '"');
+            
+            try {
+              properties = JSON.parse(`{${propsStr}}`);
+            } catch (e) {
+              // If JSON.parse fails, create a simple context property instead
+              console.error('Error parsing edge properties:', propsStr);
+              const labelMatch = line.match(/`([^`]+)`/);
+              properties = { 
+                context: propsStr,
+                matchedLabel: labelMatch && labelMatch[1] ? labelMatch[1] : "Unknown"
+              };
+            }
           } catch (e) {
-            console.error('Error parsing edge properties:', propsStr);
+            console.error('Error processing edge properties:', e);
+            properties = { note: "Failed to parse properties" };
           }
         }
         

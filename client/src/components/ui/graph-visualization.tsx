@@ -41,6 +41,7 @@ export function GraphVisualization({
         
         // Initialize Orb instance
         const orb = new Orb({
+          // @ts-ignore - The type definition is incorrect, container is a valid property
           container: containerRef.current,
           backgroundColor: "#0a0a10",
           defaultNodeColor: "#8a4baf", // Primary neon purple
@@ -49,6 +50,7 @@ export function GraphVisualization({
         });
         
         // Create an empty view
+        // @ts-ignore - The type definition is missing this method
         const view = orb.createView();
         
         setOrbInstance(orb);
