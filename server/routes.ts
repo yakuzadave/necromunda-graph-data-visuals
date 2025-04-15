@@ -7,6 +7,7 @@ import path from "path";
 import { z } from "zod";
 import { insertDataFileSchema, necromundaGraphSchema } from "@shared/schema";
 import { ZodError } from "zod";
+import { parseCypherFile, extractGraphStats } from "./utils/cypherParser";
 
 // Set up multer for file uploads
 const upload = multer({ 
@@ -34,6 +35,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Parse the file based on type
       let parsedData;
+      let stats = null;
       
       if (fileType === ".json") {
         try {
@@ -42,6 +44,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           // Validate with Zod schema
           const validatedData = necromundaGraphSchema.parse(jsonData);
           parsedData = validatedData;
+          stats = extractGraphStats(parsedData);
         } catch (error) {
           if (error instanceof ZodError) {
             return res.status(400).json({ 
@@ -52,16 +55,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
             return res.status(400).json({ message: "Invalid JSON format" });
           }
         }
+      } else if (fileType === ".cypherl" || fileType === ".cyp" || req.file.originalname.includes("memgraph-export")) {
+        // Parse Cypher file
+        try {
+          const cypherContent = fileBuffer.toString();
+          parsedData = parseCypherFile(cypherContent);
+          stats = extractGraphStats(parsedData);
+        } catch (error) {
+          console.error("Error parsing Cypher file:", error);
+          return res.status(400).json({ 
+            message: "Error parsing Cypher file. Make sure it's a valid Memgraph export.",
+            error: error instanceof Error ? error.message : "Unknown error"
+          });
+        }
       } else if (fileType === ".csv") {
         // Parse CSV file
         // This would be more complex in a real implementation
-        parsedData = {
-          message: "CSV parsing not implemented in this example"
-        };
-        
         return res.status(400).json({ message: "CSV parsing not implemented in this example" });
       } else {
-        return res.status(400).json({ message: "Unsupported file type. Please upload JSON or CSV files." });
+        return res.status(400).json({ 
+          message: "Unsupported file type. Please upload JSON, Cypher (.cypherl), or CSV files."
+        });
       }
       
       // In a real app with authentication, we would store the file in the database

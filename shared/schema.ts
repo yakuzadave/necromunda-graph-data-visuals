@@ -58,16 +58,19 @@ export type SavedView = typeof savedViews.$inferSelect;
 // Data models for Necromunda entities
 export const necromundaNodeSchema = z.object({
   id: z.string(),
-  type: z.string(), // gang, character, territory, etc.
+  type: z.string(), // Ganger, Gang, Weapon, Scenario, etc.
   name: z.string(),
-  properties: z.record(z.unknown()).optional(),
+  category: z.string().optional(), // For categorization within type (e.g., Leader, Champion)
+  faction: z.string().optional(), // House Escher, Cawdor, Delaque, Van Saar, etc.
+  properties: z.record(z.unknown()).optional(), // Additional properties like stats
 });
 
 export const necromundaEdgeSchema = z.object({
   id: z.string(),
   source: z.string(),
   target: z.string(),
-  type: z.string(), // alliance, conflict, trade, etc.
+  type: z.string(), // BELONGS_TO, EQUIPPED_WITH, FOUGHT_IN, etc.
+  weight: z.number().optional(), // For relationship strength visualization
   properties: z.record(z.unknown()).optional(),
 });
 
@@ -76,6 +79,68 @@ export const necromundaGraphSchema = z.object({
   edges: z.array(necromundaEdgeSchema),
 });
 
+// Specific schemas for different node types
+export const gangerSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  type: z.literal("Ganger"),
+  faction: z.string(),
+  ganger_type: z.string(),
+  weapon_skill: z.number().optional(),
+  ballistic_skill: z.number().optional(),
+  strength: z.number().optional(),
+  toughness: z.number().optional(),
+  wounds: z.number().optional(),
+  initiative: z.number().optional(),
+  attacks: z.number().optional(),
+  leadership: z.number().optional(),
+  cool: z.number().optional(),
+  willpower: z.number().optional(),
+  intelligence: z.number().optional(),
+  skills: z.array(z.string()).optional(),
+  abilities: z.array(z.string()).optional(),
+  equipment: z.array(z.string()).optional(),
+});
+
+export const gangSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  type: z.literal("Gang"),
+  faction: z.string(),
+  territory_size: z.number().optional(),
+  reputation: z.number().optional(),
+  wealth: z.number().optional(),
+  member_count: z.number().optional(),
+});
+
+export const weaponSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  type: z.literal("Weapon"),
+  category: z.string().optional(),
+  range_short: z.number().optional(),
+  range_long: z.number().optional(),
+  accuracy_short: z.number().optional(),
+  accuracy_long: z.number().optional(),
+  strength: z.number().optional(),
+  damage: z.number().optional(),
+  ap: z.number().optional(),
+  traits: z.string().optional(),
+});
+
+export const scenarioSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  type: z.literal("Scenario"),
+  battle_type: z.string().optional(),
+  source: z.string().optional(),
+  tags: z.array(z.string()).optional(),
+});
+
 export type NecromundaNode = z.infer<typeof necromundaNodeSchema>;
 export type NecromundaEdge = z.infer<typeof necromundaEdgeSchema>;
 export type NecromundaGraph = z.infer<typeof necromundaGraphSchema>;
+export type Ganger = z.infer<typeof gangerSchema>;
+export type Gang = z.infer<typeof gangSchema>;
+export type Weapon = z.infer<typeof weaponSchema>;
+export type Scenario = z.infer<typeof scenarioSchema>;
