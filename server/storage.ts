@@ -3,6 +3,8 @@ import {
   dataFiles, type DataFile, type InsertDataFile,
   savedViews, type SavedView, type InsertSavedView
 } from "@shared/schema";
+import { db } from "./db";
+import { eq, and } from "drizzle-orm";
 
 // Storage interface for the application
 export interface IStorage {
@@ -135,4 +137,89 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+export class DatabaseStorage implements IStorage {
+  // User methods
+  async getUser(id: number): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
+    return user;
+  }
+  
+  // Data file methods
+  async getDataFile(id: number): Promise<DataFile | undefined> {
+    const [file] = await db.select().from(dataFiles).where(eq(dataFiles.id, id));
+    return file || undefined;
+  }
+  
+  async getDataFilesByUserId(userId: number): Promise<DataFile[]> {
+    return await db.select().from(dataFiles).where(eq(dataFiles.userId, userId));
+  }
+  
+  async createDataFile(insertFile: InsertDataFile): Promise<DataFile> {
+    const [file] = await db
+      .insert(dataFiles)
+      .values(insertFile)
+      .returning();
+    return file;
+  }
+  
+  async deleteDataFile(id: number): Promise<boolean> {
+    const result = await db
+      .delete(dataFiles)
+      .where(eq(dataFiles.id, id))
+      .returning({ id: dataFiles.id });
+      
+    return result.length > 0;
+  }
+  
+  // Saved view methods
+  async getSavedView(id: number): Promise<SavedView | undefined> {
+    const [view] = await db.select().from(savedViews).where(eq(savedViews.id, id));
+    return view || undefined;
+  }
+  
+  async getSavedViewsByUserId(userId: number): Promise<SavedView[]> {
+    return await db.select().from(savedViews).where(eq(savedViews.userId, userId));
+  }
+  
+  async createSavedView(insertView: InsertSavedView): Promise<SavedView> {
+    const [view] = await db
+      .insert(savedViews)
+      .values(insertView)
+      .returning();
+    return view;
+  }
+  
+  async updateSavedView(id: number, updateData: Partial<InsertSavedView>): Promise<SavedView | undefined> {
+    const [updatedView] = await db
+      .update(savedViews)
+      .set(updateData)
+      .where(eq(savedViews.id, id))
+      .returning();
+      
+    return updatedView || undefined;
+  }
+  
+  async deleteSavedView(id: number): Promise<boolean> {
+    const result = await db
+      .delete(savedViews)
+      .where(eq(savedViews.id, id))
+      .returning({ id: savedViews.id });
+      
+    return result.length > 0;
+  }
+}
+
+export const storage = new DatabaseStorage();
