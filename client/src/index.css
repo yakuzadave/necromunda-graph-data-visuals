@@ -16,25 +16,68 @@
 .orb-container {
   height: 500px;
   width: 100%;
-  background-color: #0f172a;
-  border-radius: 0.5rem;
+  background-color: #0a0a10;
+  border-radius: 0.375rem;
   position: relative;
   overflow: hidden;
+  border: 1px solid rgba(138, 75, 175, 0.2);
+  box-shadow: 0 0 15px rgba(138, 75, 175, 0.1);
 }
 
 .bg-dark {
-  background-color: #0f172a;
+  background-color: #0a0a10;
 }
 
 .bg-dark-surface {
-  background-color: #1e293b;
+  background-color: #121222;
 }
 
 .border-dark-border {
-  border-color: #334155;
+  border-color: #2f2057;
+}
+
+/* Neon effect elements */
+.neon-text {
+  color: #e4d7ff;
+  text-shadow: 0 0 5px #8a4baf, 0 0 10px rgba(138, 75, 175, 0.5);
+}
+
+.neon-border {
+  border: 1px solid #8a4baf;
+  box-shadow: 0 0 5px #8a4baf, inset 0 0 5px rgba(138, 75, 175, 0.5);
 }
 
 /* Font styling */
 .font-orbitron {
   font-family: 'Orbitron', sans-serif;
+}
+
+/* Graph node styles */
+.node-gang {
+  fill: #8a4baf;
+}
+
+.node-territory {
+  fill: #49c1bf;
+}
+
+.node-resource {
+  fill: #e45649;
+}
+
+/* Loading animation */
+.loading-pulse {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
 }

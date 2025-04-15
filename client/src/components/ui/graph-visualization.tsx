@@ -34,22 +34,31 @@ export function GraphVisualization({
     if (!containerRef.current) return;
     
     // Dynamically import the Orb library to avoid SSR issues
-    import('@memgraph/orb').then(({ Orb }) => {
-      // Initialize Orb instance
-      const orb = new Orb({
-        container: containerRef.current,
-        backgroundColor: "#1e293b",
-        defaultNodeColor: "#9333ea", // Primary color
-        defaultEdgeColor: "#64748b",
-        theme: "dark"
-      });
-      
-      // Create an empty view
-      const view = orb.createView();
-      
-      setOrbInstance(orb);
-      setOrbView(view);
-    });
+    const initOrb = async () => {
+      try {
+        const orbModule = await import('@memgraph/orb');
+        const { Orb } = orbModule;
+        
+        // Initialize Orb instance
+        const orb = new Orb({
+          container: containerRef.current,
+          backgroundColor: "#0a0a10",
+          defaultNodeColor: "#8a4baf", // Primary neon purple
+          defaultEdgeColor: "#3a2066",
+          theme: "dark"
+        });
+        
+        // Create an empty view
+        const view = orb.createView();
+        
+        setOrbInstance(orb);
+        setOrbView(view);
+      } catch (e) {
+        console.error("Error initializing Orb:", e);
+      }
+    };
+    
+    initOrb();
     
     // Cleanup on unmount
     return () => {
@@ -418,10 +427,10 @@ export function GraphVisualization({
   
   return (
     <div className="space-y-6">
-      <div className="bg-dark-surface p-4 rounded-lg">
+      <div className="bg-dark-surface p-4 rounded-lg neon-border">
         <div className="flex flex-wrap gap-3 mb-3">
           <div>
-            <Label className="block text-slate-400 text-xs mb-1">View Mode</Label>
+            <Label className="block text-slate-300 text-xs mb-1">View Mode</Label>
             <Select value={viewSettings.viewMode} onValueChange={handleViewModeChange}>
               <SelectTrigger className="bg-dark border border-dark-border text-slate-300 rounded-md py-1 px-2 text-sm w-40">
                 <SelectValue placeholder="Select layout" />
@@ -434,7 +443,7 @@ export function GraphVisualization({
             </Select>
           </div>
           <div>
-            <Label className="block text-slate-400 text-xs mb-1">Node Size By</Label>
+            <Label className="block text-slate-300 text-xs mb-1">Node Size By</Label>
             <Select value={viewSettings.nodeSizeBy} onValueChange={handleNodeSizeChange}>
               <SelectTrigger className="bg-dark border border-dark-border text-slate-300 rounded-md py-1 px-2 text-sm w-40">
                 <SelectValue placeholder="Select size property" />
@@ -447,7 +456,7 @@ export function GraphVisualization({
             </Select>
           </div>
           <div>
-            <Label className="block text-slate-400 text-xs mb-1">Link Thickness By</Label>
+            <Label className="block text-slate-300 text-xs mb-1">Link Thickness By</Label>
             <Select value={viewSettings.linkThicknessBy} onValueChange={handleLinkThicknessChange}>
               <SelectTrigger className="bg-dark border border-dark-border text-slate-300 rounded-md py-1 px-2 text-sm w-40">
                 <SelectValue placeholder="Select thickness property" />
@@ -527,14 +536,19 @@ export function GraphVisualization({
       
       <div 
         ref={containerRef}
-        className="orb-container h-[500px] w-full bg-dark rounded-lg overflow-hidden"
+        className="orb-container"
         data-testid="orb-container"
       >
         {!graphData && (
           <div className="flex items-center justify-center h-full">
-            <p className="text-slate-400">
-              {isFullscreen ? "No data loaded" : "Load data to visualize the graph"}
-            </p>
+            <div className="text-center">
+              <p className="text-slate-300 neon-text font-orbitron text-xl mb-2">
+                NECROMUNDA HIVE NETWORK
+              </p>
+              <p className="text-slate-400">
+                {isFullscreen ? "No data loaded" : "Load gang data to visualize the hive network"}
+              </p>
+            </div>
           </div>
         )}
       </div>
