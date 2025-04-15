@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Custom styles for the Necromunda Visualizer */
+.orb-container {
+  height: 500px;
+  width: 100%;
+  background-color: #0f172a;
+  border-radius: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-dark {
+  background-color: #0f172a;
+}
+
+.bg-dark-surface {
+  background-color: #1e293b;
+}
+
+.border-dark-border {
+  border-color: #334155;
+}
+
+/* Font styling */
+.font-orbitron {
+  font-family: 'Orbitron', sans-serif;
+}
