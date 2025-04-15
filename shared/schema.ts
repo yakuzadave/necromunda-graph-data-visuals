@@ -100,6 +100,10 @@ export const gangerSchema = z.object({
   skills: z.array(z.string()).optional(),
   abilities: z.array(z.string()).optional(),
   equipment: z.array(z.string()).optional(),
+  experience: z.number().optional(),
+  credits: z.number().optional(),
+  status: z.enum(['Active', 'Injured', 'Dead', 'Captured']).optional(),
+  description: z.string().optional(),
 });
 
 export const gangSchema = z.object({
@@ -111,6 +115,13 @@ export const gangSchema = z.object({
   reputation: z.number().optional(),
   wealth: z.number().optional(),
   member_count: z.number().optional(),
+  victory_points: z.number().optional(),
+  resources: z.number().optional(),
+  influence: z.number().optional(),
+  allies: z.array(z.string()).optional(),
+  enemies: z.array(z.string()).optional(),
+  description: z.string().optional(),
+  founded: z.string().optional(),
 });
 
 export const weaponSchema = z.object({
@@ -125,7 +136,11 @@ export const weaponSchema = z.object({
   strength: z.number().optional(),
   damage: z.number().optional(),
   ap: z.number().optional(),
-  traits: z.string().optional(),
+  traits: z.array(z.string()).optional(),
+  ammo_type: z.string().optional(),
+  cost: z.number().optional(),
+  rarity: z.string().optional(),
+  description: z.string().optional(),
 });
 
 export const scenarioSchema = z.object({
@@ -135,6 +150,25 @@ export const scenarioSchema = z.object({
   battle_type: z.string().optional(),
   source: z.string().optional(),
   tags: z.array(z.string()).optional(),
+  victory_conditions: z.array(z.string()).optional(),
+  setup: z.string().optional(),
+  rewards: z.string().optional(),
+  description: z.string().optional(),
+  duration: z.string().optional(),
+});
+
+export const territorySchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  type: z.literal("Territory"),
+  sector: z.string().optional(),
+  level: z.number().optional(),
+  resource_type: z.string().optional(),
+  resource_quantity: z.number().optional(),
+  controlled_by: z.string().optional(),
+  special_rules: z.array(z.string()).optional(),
+  description: z.string().optional(),
+  hazards: z.array(z.string()).optional(),
 });
 
 export type NecromundaNode = z.infer<typeof necromundaNodeSchema>;
@@ -144,3 +178,4 @@ export type Ganger = z.infer<typeof gangerSchema>;
 export type Gang = z.infer<typeof gangSchema>;
 export type Weapon = z.infer<typeof weaponSchema>;
 export type Scenario = z.infer<typeof scenarioSchema>;
+export type Territory = z.infer<typeof territorySchema>;

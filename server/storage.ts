@@ -78,8 +78,15 @@ export class MemStorage implements IStorage {
   async createDataFile(insertFile: InsertDataFile): Promise<DataFile> {
     const id = this.dataFileIdCounter++;
     const now = new Date();
+    
+    // Ensure userId is never undefined
+    const fileWithValidUserId = {
+      ...insertFile,
+      userId: insertFile.userId || null
+    };
+    
     const file: DataFile = { 
-      ...insertFile, 
+      ...fileWithValidUserId, 
       id, 
       uploadedAt: now 
     };
@@ -106,8 +113,17 @@ export class MemStorage implements IStorage {
   async createSavedView(insertView: InsertSavedView): Promise<SavedView> {
     const id = this.savedViewIdCounter++;
     const now = new Date();
+    
+    // Ensure userId and other nullable fields are never undefined
+    const viewWithValidFields = {
+      ...insertView,
+      userId: insertView.userId || null,
+      description: insertView.description || null,
+      dataFileId: insertView.dataFileId || null
+    };
+    
     const view: SavedView = { 
-      ...insertView, 
+      ...viewWithValidFields, 
       id, 
       createdAt: now 
     };
@@ -168,9 +184,15 @@ export class DatabaseStorage implements IStorage {
   }
   
   async createDataFile(insertFile: InsertDataFile): Promise<DataFile> {
+    // Ensure userId is never undefined
+    const fileWithValidUserId = {
+      ...insertFile,
+      userId: insertFile.userId || null
+    };
+    
     const [file] = await db
       .insert(dataFiles)
-      .values(insertFile)
+      .values(fileWithValidUserId)
       .returning();
     return file;
   }
@@ -195,9 +217,17 @@ export class DatabaseStorage implements IStorage {
   }
   
   async createSavedView(insertView: InsertSavedView): Promise<SavedView> {
+    // Ensure userId and other nullable fields are never undefined
+    const viewWithValidFields = {
+      ...insertView,
+      userId: insertView.userId || null,
+      description: insertView.description || null,
+      dataFileId: insertView.dataFileId || null
+    };
+    
     const [view] = await db
       .insert(savedViews)
-      .values(insertView)
+      .values(viewWithValidFields)
       .returning();
     return view;
   }
